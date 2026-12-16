@@ -30,6 +30,32 @@ Folder ini berisi 21 watch face hasil kompilasi. File `.face` adalah paket untuk
 
 ## Memasang
 
-Untuk iPhone, impor file `.face` ke aplikasi Files, lalu gunakan AstroBox untuk menghubungkan band dan menambahkan watch face. AstroBox adalah aplikasi pihak ketiga. Band harus sudah terhubung ke Mi Fitness.
+Pilih file `.face` dari tabel di atas. File pratinjau `.gif` dan `.png` hanya untuk dilihat, bukan untuk dipasang.
 
-Pilih file `.face` yang diinginkan saat mengimpor. File pratinjau `.gif` dan `.png` hanya untuk dilihat, bukan untuk dipasang.
+### iPhone
+
+Perlu iOS 26.1 atau lebih baru. Band harus sudah terhubung ke Mi Fitness. AstroBox adalah aplikasi pihak ketiga.
+
+1. Unduh file `.face` yang diinginkan ke aplikasi **Files**.
+2. Pasang [AstroBox dari App Store](https://apps.apple.com/id/app/astrobox-wearable-toolkit/id6785374105), lalu buka daftar perangkat.
+3. Pilih **Import device** dan masuk dengan akun Xiaomi yang sama dengan Mi Fitness.
+4. Di band, buka **Pengaturan > Hubungkan ponsel baru** (nama menu dapat berbeda menurut bahasa), lalu aktifkan proses pairing.
+5. Pilih band di AstroBox dan setujui permintaan koneksi di band serta iPhone.
+6. Di halaman perangkat AstroBox, buka kartu **Watch face**, tekan tombol tambah, lalu pilih file `.face` dari Files. Tunggu sampai transfer selesai.
+
+Jika AstroBox menampilkan `TargetRejected`, buka **Pengaturan iPhone > Bluetooth**, pilih band, tekan **Lupakan Perangkat Ini**, lalu ulangi langkah pairing.
+
+Jika AstroBox meminta login dengan AuthKey, ada workaround yang pernah berhasil: matikan izin Bluetooth untuk Mi Fitness di **Pengaturan > Privasi & Keamanan > Bluetooth** (atau **Pengaturan > App > Mi Fitness**), lalu cari file `MHWCache` di aplikasi Files dan pilih/impor file itu saat diminta AstroBox. Nama atau lokasi file bisa berbeda menurut versi iOS dan Mi Fitness; jika tidak menemukannya, jangan pilih file lain secara acak. Ini bukan langkah wajib dan belum tentu diperlukan di semua perangkat. Perlakukan `MHWCache` seperti AuthKey—jangan kirim atau unggah file tersebut karena mungkin berisi data autentikasi.
+
+### Android
+
+Cara ini memakai [Gadgetbridge](https://f-droid.org/packages/nodomain.freeyourgadget.gadgetbridge/), aplikasi pihak ketiga. Xiaomi Smart Band 10 perlu dipasangkan dengan Gadgetbridge menggunakan *authentication key*. Ikuti [panduan pairing Xiaomi Gadgetbridge](https://gadgetbridge.org/basics/pairing/huami-xiaomi-server/) untuk mengambil dan memasukkan key; key ini bersifat pribadi, jangan kirim atau unggah ke siapa pun.
+
+1. Pasangkan band terlebih dahulu di Mi Fitness dengan akun Xiaomi yang biasa digunakan.
+2. Siapkan authentication key mengikuti panduan Gadgetbridge di atas. Jangan **unpair** band dari Mi Fitness atau reset band: tindakan itu dapat membatalkan key.
+3. Pasang dan buka Gadgetbridge. Agar tidak berebut koneksi, hentikan Mi Fitness atau cabut izin **Nearby devices**-nya; jangan unpair band dari dalam Mi Fitness.
+4. Di Gadgetbridge, tekan **+** untuk mencari band. Jika diminta, tekan lama nama band, masukkan authentication key dengan awalan `0x`, lalu pilih band untuk menyelesaikan pairing. Berikan izin Bluetooth/perangkat di sekitar yang diminta Android.
+5. Unduh file `.face` ke ponsel. Buka melalui pengelola berkas dengan memilih **Open with > Gadgetbridge**, lalu tekan **Install**. Jika Gadgetbridge tidak muncul, buka band di Gadgetbridge, masuk ke **Watchfaces**, tekan **+**, dan pilih file tersebut.
+6. Setelah transfer selesai, pilih watch face di menu **Watchfaces** Gadgetbridge dan tekan **Set**. Bisa juga tekan lama layar band, geser ke watch face baru, lalu pilih.
+
+Jika gagal tersambung, pastikan Mi Fitness tidak sedang terhubung ke band dan authentication key belum berubah. Lihat bagian pemecahan masalah pada [panduan pairing Gadgetbridge](https://gadgetbridge.org/basics/pairing/huami-xiaomi-server/).
